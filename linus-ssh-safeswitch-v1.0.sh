@@ -357,8 +357,8 @@ is_listening_ssh() {
     ss_out="$(ss -H -lntp 2>/dev/null || true)"
     awk -v p="$p" -v sd="$allow_systemd" '
       {
-        is_ssh = ($0 ~ /users:\(\ (("sshd"|"sshd-session"|sshd|sshd-session),/)
-        is_sd1 = (sd == 1 && $0 ~ /users:\(\ (("systemd"|systemd),pid=1,/)
+        is_ssh = ($0 ~ /users:\(\(("sshd"|"sshd-session"|sshd|sshd-session),/)
+        is_sd1 = (sd == 1 && $0 ~ /users:\(\(("systemd"|systemd),pid=1,/)
         if (is_ssh || is_sd1) {
           n = split($4, a, ":")
           if (a[n] == p) { f = 1; exit }
@@ -457,7 +457,7 @@ current_ssh_port() {
     local ss_out=""
     ss_out="$(ss -H -lntp 2>/dev/null || true)"
     _p="$(awk '
-      /users:\(\ (("sshd"|"sshd-session"|sshd|sshd-session),/ {
+      /users:\(\(("sshd"|"sshd-session"|sshd|sshd-session),/ {
         n = split($4, a, ":")
         if (a[n] ~ /^[0-9]+$/) {
           v = a[n] + 0
