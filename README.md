@@ -1,6 +1,6 @@
 # Linus SSH SafeSwitch v1.0
 
-面向 Linux VPS 的极简安全换端口工具：通过**双端口验证 + 断电自动回滚 + 防火墙/Fail2ban 自动联防**，确保远程修改 SSH 端口零失联、不污染原配置。
+面向 Linux VPS 的偏执级（Paranoid-grade）安全换端口工具：通过**双端口验证 + 断电自动回滚 + 防火墙/Fail2ban 自动联防**，确保远程修改 SSH 端口零失联、不污染原配置。
 
 ## 核心特性
 
