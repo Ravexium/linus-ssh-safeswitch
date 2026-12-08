@@ -31,7 +31,8 @@ curl -fsSL [https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main
 
 - 日常交互切换：`bash /root/linus-ssh-safeswitch.sh`
 - 快捷传参切换：`bash /root/linus-ssh-safeswitch.sh <新端口号>`
-- 强制覆盖更新：`bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install`
+- 强制覆盖更新：`bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install
+- 强制覆盖更新：bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install（覆盖更新后会继续进入换端流程；若仅需更新脚本，看到更新完成提示后按 Ctrl+C 退出即可）`
 - 强制覆盖更新并直接换端：`bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install <新端口号>`
 
 ## 确认规则
@@ -247,7 +248,7 @@ rm -rf /etc/fail2ban
 
 ## 测试覆盖
 
-已在 Debian 12（bookworm，Fail2ban 1.0.2，iptables-nft，`nftables-multiport`）上实机验证：
+已在 Debian 12（bookworm，Fail2ban 1.0.2，`iptables-nft`，`nftables-multiport`）与 Ubuntu 22.04.5 LTS（`ssh.service` 模式，`ufw` 未启用，`iptables + ip6tables`，`nftables-multiport`）上实机验证：
 
 - 换端口、旧端口监听与规则清理、输入非 `YES` 时的回滚、`--install` 覆盖安装；
 - 10 分钟超时自动回滚（看门狗触发还原原端口、清理新端口规则并注销自愈服务）；
