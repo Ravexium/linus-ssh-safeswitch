@@ -31,7 +31,7 @@ Do **not** run via `curl ... | bash`, and do **not** paste the script source dir
 
 - Daily interactive switch: `bash /root/linus-ssh-safeswitch.sh`
 - Quick switch with port argument: `bash /root/linus-ssh-safeswitch.sh <NEW_PORT>`
-- Force overwrite / update: `bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install`
+- Force overwrite / update: `bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --installForce overwrite/reinstall: bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install (continues into the port-switching prompt after overwriting; if you only want to update the script, press Ctrl+C once the update confirmation appears)`
 - Force overwrite / update and switch immediately: `bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install <NEW_PORT>`
 
 ## Confirmation Rules
@@ -247,7 +247,7 @@ rm -rf /etc/fail2ban
 
 ## Test Coverage
 
-Verified on a live Debian 12 (`bookworm`, Fail2ban 1.0.2, `iptables-nft`, `nftables-multiport`) instance:
+Verified on Debian 12 (bookworm, Fail2ban 1.0.2, iptables-nft, nftables-multiport) and Ubuntu 22.04.5 LTS (ssh.service mode, ufw inactive, iptables + ip6tables, nftables-multiport):
 
 - Port switching, cleanup of old port listeners and firewall rules, rollback when entering anything other than `YES`, and `--install` overwrite installation;
 - 10-minute timeout auto-rollback (watchdog reverts to original port, cleans up new port rules, and unregisters the self-healing service);
