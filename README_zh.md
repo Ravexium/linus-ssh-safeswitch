@@ -20,7 +20,7 @@
 需以 `root` 身份运行。一键下载并启动换端（首次运行会自动安装至 `/root/linus-ssh-safeswitch.sh`）：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/linus-ssh-safeswitch-v1.0.3.sh -o /tmp/linus-ssh-safeswitch-v1.0.3.sh && bash /tmp/linus-ssh-safeswitch-v1.0.3.sh
+curl -fsSL [https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/linus-ssh-safeswitch-v1.0.3.sh](https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/linus-ssh-safeswitch-v1.0.3.sh) -o /tmp/linus-ssh-safeswitch-v1.0.3.sh && bash /tmp/linus-ssh-safeswitch-v1.0.3.sh
 ```
 
 建议先核对校验和（以仓库发布说明或你本地记录的 SHA256 为准）后再执行。
@@ -31,7 +31,7 @@ curl -fsSL https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/
 
 - 日常交互切换：`bash /root/linus-ssh-safeswitch.sh`
 - 快捷传参切换：`bash /root/linus-ssh-safeswitch.sh <新端口号>`
-- 强制覆盖更新：`bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install`（覆盖更新后会继续进入换端流程；若仅需更新脚本，看到更新完成提示后按 `Ctrl+C` 退出即可）
+- 强制覆盖更新：`bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install`（它会继续进入换端流程；若仅需更新脚本，看到更新完成提示后按 `Ctrl+C` 退出即可）
 - 帮助与版本：`bash /root/linus-ssh-safeswitch.sh -h | --help | -v | --version`
 
 ## 确认规则
@@ -122,7 +122,7 @@ fail2ban-regex systemd-journal sshd | grep -E '^Lines:'
 fail2ban-client set sshd banip 192.0.2.123; fail2ban-client status sshd | grep 'Banned IP'; { nft list ruleset; iptables -S; ufw status; firewall-cmd --list-rich-rules; } 2>/dev/null | grep -E 'f2b|192.0.2.123'; fail2ban-client set sshd unbanip 192.0.2.123
 ```
 
-按本机 action 类型，中间部分预期看到的规则特征如下（**仅 nftables 路径已实机验证**，其余三类按对应 banaction 的标准行为编写）：
+按本机 action 类型，中间部分预期看到的规则特征如下（**nftables 与 ufw 路径已实机验证**，其余两类按对应 banaction 的标准行为编写）：
 
 | action 前缀 | 预期命中的防火墙规则特征 |
 |---|---|
@@ -187,7 +187,7 @@ nft -a list chain inet filter input 2>/dev/null | grep linus-ssh-safeswitch
 for bin in iptables ip6tables; do
   command -v "$bin" >/dev/null 2>&1 || continue
   while read -r -a rule; do
-    rule[0]="-D"
+    rule="-D"
     "$bin" "${rule[@]}"
   done < <("$bin" -S INPUT | grep -- 'linus-ssh-safeswitch')
 done
@@ -247,13 +247,14 @@ rm -rf /etc/fail2ban
 
 ## 测试覆盖
 
-已在 Debian 12（bookworm，Fail2ban 1.0.2，`iptables-nft`，`nftables-multiport`）与 Ubuntu 22.04.5 LTS（`ssh.service` 模式，`ufw` 未启用，`iptables + ip6tables`，`nftables-multiport`）上实机验证：
+已在 Debian 12（bookworm，Fail2ban 1.0.2，`iptables-nft` / `nftables-multiport` 以及启用 `ufw` 0.36.2 / `banaction = ufw` 两种防火墙场景）与 Ubuntu 22.04.5 LTS（`ssh.service` 模式，`ufw` 未启用，`iptables + ip6tables`，`nftables-multiport`）上实机验证：
 
 - 换端口、旧端口监听与规则清理、输入非 `YES` 时的回滚、`--install` 覆盖安装；
+- UFW 启用状态下的换端（自动放行新端口并清理旧端口放行规则）；
 - 10 分钟超时自动回滚（看门狗触发还原原端口、清理新端口规则并注销自愈服务）；
 - 断电或控制台强制重启触发的开机自愈回滚（systemd `linus-ssh-rollback.service` 路径，含自动恢复原端口、清理新端口规则并注销自愈服务）；
-- Fail2ban 配置核验与通用联动测试命令（nftables 路径 `banip` / `unbanip`）；
+- Fail2ban 配置核验与通用联动测试命令（`nftables-multiport` 与 `ufw` 两条路径的 `banip` / `unbanip` 均已实测通过）；
 - 真实流量下的 Fail2ban 封禁计数（连续 5 次失败登录触发自动封禁，且 `table inet f2b-table` 正确拦截新 SSH 端口）；
 - 重启后未手动重启服务的前提下，Fail2ban 开机自启（`active` / `enabled`）、jail 加载与 action 端口保持为新 SSH 端口。
 
-以下路径来自源码逻辑，尚未实测，使用前建议在可随时重装的机器上小范围验证：UFW、firewalld、`ssh.socket` 模式；无 systemd 时的 crontab `@reboot` 开机自愈降级路径；UFW、iptables-multiport 与 firewalld 路径的 Fail2ban 联动测试。
+以下路径来自源码逻辑，尚未实测，使用前建议在可随时重装的机器上小范围验证：firewalld、`ssh.socket` 模式；无 systemd 时的 crontab `@reboot` 开机自愈降级路径；`iptables-multiport` 与 `firewalld` 路径的 Fail2ban 联动测试。
