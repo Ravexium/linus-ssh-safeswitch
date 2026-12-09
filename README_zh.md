@@ -31,8 +31,8 @@ curl -fsSL https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/
 
 - 日常交互切换：`bash /root/linus-ssh-safeswitch.sh`
 - 快捷传参切换：`bash /root/linus-ssh-safeswitch.sh <新端口号>`
-- 强制覆盖更新：`bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install（覆盖更新后会继续进入换端流程；若仅需更新脚本，看到更新完成提示后按 `Ctrl+C` 退出即可）
-- 强制覆盖更新并直接换端：`bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install <新端口号>`
+- 强制覆盖更新：`bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install`（覆盖更新后会继续进入换端流程；若仅需更新脚本，看到更新完成提示后按 `Ctrl+C` 退出即可）
+- 帮助与版本：`bash /root/linus-ssh-safeswitch.sh -h | --help | -v | --version`
 
 ## 确认规则
 
