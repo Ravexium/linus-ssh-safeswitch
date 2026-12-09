@@ -20,7 +20,7 @@
 需以 `root` 身份运行。一键下载并启动换端（首次运行会自动安装至 `/root/linus-ssh-safeswitch.sh`）：
 
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/linus-ssh-safeswitch-v1.0.3.sh](https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/linus-ssh-safeswitch-v1.0.3.sh) -o /tmp/linus-ssh-safeswitch-v1.0.3.sh && bash /tmp/linus-ssh-safeswitch-v1.0.3.sh
+curl -fsSL https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/linus-ssh-safeswitch-v1.0.3.sh -o /tmp/linus-ssh-safeswitch-v1.0.3.sh && bash /tmp/linus-ssh-safeswitch-v1.0.3.sh
 ```
 
 建议先核对校验和（以仓库发布说明或你本地记录的 SHA256 为准）后再执行。
