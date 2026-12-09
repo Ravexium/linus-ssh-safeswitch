@@ -20,7 +20,7 @@ Repository: <https://github.com/Ravexium/linus-ssh-safeswitch>
 Run as `root`. Download and start the port switch in one command (on first run, it automatically installs itself to `/root/linus-ssh-safeswitch.sh`):
 
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/linus-ssh-safeswitch-v1.0.3.sh](https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/linus-ssh-safeswitch-v1.0.3.sh) -o /tmp/linus-ssh-safeswitch-v1.0.3.sh && bash /tmp/linus-ssh-safeswitch-v1.0.3.sh
+curl -fsSL https://raw.githubusercontent.com/Ravexium/linus-ssh-safeswitch/main/linus-ssh-safeswitch-v1.0.3.sh -o /tmp/linus-ssh-safeswitch-v1.0.3.sh && bash /tmp/linus-ssh-safeswitch-v1.0.3.sh
 ```
 
 We recommend verifying the checksum against the release notes or your recorded SHA256 before executing.
