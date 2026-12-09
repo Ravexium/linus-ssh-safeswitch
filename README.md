@@ -29,10 +29,12 @@ Do **not** run via `curl ... | bash`, and do **not** paste the script source dir
 
 ### Common Commands
 
+### Common Commands
+
 - Daily interactive switch: `bash /root/linus-ssh-safeswitch.sh`
 - Quick switch with port argument: `bash /root/linus-ssh-safeswitch.sh <NEW_PORT>`
 - Force overwrite / reinstall: `bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install` (continues into the port-switching prompt after overwriting; if you only want to update the script, press `Ctrl+C` once the update confirmation appears)
-- Force overwrite / update and switch immediately: `bash /tmp/linus-ssh-safeswitch-v1.0.3.sh --install <NEW_PORT>`
+- Help & version: `bash /root/linus-ssh-safeswitch.sh -h | --help | -v | --version`
 
 ## Confirmation Rules
 
