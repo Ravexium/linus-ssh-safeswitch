@@ -182,6 +182,7 @@ nft -a list chain inet filter input 2>/dev/null | grep linus-ssh-safeswitch
 ```
 
 如有输出，可按注释标记精确清理（只删除带 `linus-ssh-safeswitch` 注释的规则）：
+> ⚠️ **安全提醒：** 执行以下清理命令前，请确认当前 SSH 连接不依赖待删除的防火墙放行规则；对于复杂或自定义规则，建议先查看实际规则，再手动清理，避免误删导致远程失联。
 
 ```bash
 for bin in iptables ip6tables; do
