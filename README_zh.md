@@ -187,10 +187,11 @@ nft -a list chain inet filter input 2>/dev/null | grep linus-ssh-safeswitch
 for bin in iptables ip6tables; do
   command -v "$bin" >/dev/null 2>&1 || continue
   while read -r -a rule; do
-    rule="-D"
+    rule[0]="-D"
     "$bin" "${rule[@]}"
   done < <("$bin" -S INPUT | grep -- 'linus-ssh-safeswitch')
 done
+
 if command -v nft >/dev/null 2>&1 && nft list chain inet filter input >/dev/null 2>&1; then
   nft -a list chain inet filter input | awk '/linus-ssh-safeswitch/ { print $NF }' | while read -r h; do
     nft delete rule inet filter input handle "$h"
